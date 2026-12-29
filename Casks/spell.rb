@@ -4,7 +4,7 @@ cask "spell" do
 
   url "https://github.com/bentzi259/spell-activity-monitor/releases/download/v#{version}/Spell-#{version}.dmg"
   name "Spell"
-  desc "Explains every running process and why your Mac is slow"
+  desc "Activity monitor that explains every running process"
   homepage "https://github.com/bentzi259/spell-activity-monitor"
 
   livecheck do
@@ -13,26 +13,27 @@ cask "spell" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "Spell.app"
 
-  uninstall quit:       "io.github.bentzi259.spell",
-            launchctl:  "io.github.bentzi259.spell.helper",
-            delete:     [
-              "/Library/LaunchDaemons/io.github.bentzi259.spell.helper.plist",
-              "/Library/PrivilegedHelperTools/io.github.bentzi259.spell.helper",
-            ]
+  # Only quit here: brew runs uninstall on every upgrade, and the optional sudo-installed helper must survive it.
+  uninstall quit: "io.github.bentzi259.spell"
 
-  zap trash: [
-    "~/Library/Application Support/Spell",
-    "~/Library/Caches/Spell",
-    "~/Library/Caches/io.github.bentzi259.spell",
-    "~/Library/Caches/spell",
-    "~/Library/Logs/Spell",
-    "~/Library/Logs/spell.log",
-    "~/Library/Preferences/io.github.bentzi259.spell.plist",
-  ]
+  zap launchctl: "io.github.bentzi259.spell.helper",
+      delete:    [
+        "/Library/LaunchDaemons/io.github.bentzi259.spell.helper.plist",
+        "/Library/PrivilegedHelperTools/io.github.bentzi259.spell.helper",
+      ],
+      trash:     [
+        "~/Library/Application Support/Spell",
+        "~/Library/Caches/io.github.bentzi259.spell",
+        "~/Library/Caches/Spell",
+        "~/Library/Caches/spell",
+        "~/Library/Logs/Spell",
+        "~/Library/Logs/spell.log",
+        "~/Library/Preferences/io.github.bentzi259.spell.plist",
+      ]
 
   caveats <<~EOS
     Spell is not notarized. On first launch macOS blocks it: open
