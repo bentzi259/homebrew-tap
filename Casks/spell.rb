@@ -1,6 +1,6 @@
 cask "spell" do
-  version "0.11.1"
-  sha256 "b6d6aa6b2a8ded4102a86ec4156f7875b3622c082c14a265468f53ffbac6fb29"
+  version "0.12.0"
+  sha256 "55b756fbf47720bbbee7f02464f067f5ff4ad4c5ac12113263872ea3c05d02b8"
 
   url "https://github.com/bentzi259/spell-activity-monitor/releases/download/v#{version}/Spell-#{version}.dmg"
   name "Spell"
